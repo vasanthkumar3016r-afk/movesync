@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Vehicle - MoveSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h2>Add New Vehicle</h2>
+
+    <form action="/add-vehicle" method="POST">
+
+        <label>Vehicle Number</label>
+        <input type="text" name="vehicle_number" placeholder="TN01AB1234" required>
+
+        <label>Vehicle Type</label>
+        <select name="vehicle_type" required>
+            <option value="">Select Vehicle Type</option>
+            <option value="Truck">Truck</option>
+            <option value="Van">Van</option>
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+        </select>
+
+        <label>Vehicle Model</label>
+        <input type="text" name="vehicle_model" placeholder="Vehicle Model" required>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+
+        <button type="submit">Save Vehicle</button>
+
+    </form>
+
+    <br>
+    <a href="/vehicles">Back to Vehicles</a>
+
+</body>
+</html>

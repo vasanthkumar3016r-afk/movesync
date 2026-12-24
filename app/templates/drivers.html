@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveSync - Drivers</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="#">Tracking</a>
+        <a href="#">Reports</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Driver Management</h1>
+        <p>Manage your company drivers.</p>
+
+        <a href="/add-driver">
+    <button type="button">+ Add New Driver</button>
+        </a>
+
+        <table class="vehicle-table">
+
+            <tr>
+                <th>Driver ID</th>
+                <th>Driver Name</th>
+                <th>Phone Number</th>
+                <th>Licence Number</th>
+                <th>Status</th>
+            </tr>
+
+            {% for driver in drivers %}
+
+            <tr>
+                <td>{{ driver.id }}</td>
+                <td>{{ driver.driver_name }}</td>
+                <td>{{ driver.phone_number }}</td>
+                <td>{{ driver.licence_number }}</td>
+                <td>{{ driver.status }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">No drivers added yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

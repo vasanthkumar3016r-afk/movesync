@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveSync Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="/tracking">Tracking</a>
+        <a href="#">Reports</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Dashboard</h1>
+
+        <p>Welcome to MoveSync Transportation Management</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Vehicles</h3>
+                <h1>{{ total_vehicles }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Available Vehicles</h3>
+                <h1>{{ available_vehicles }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Busy Vehicles</h3>
+                <h1>{{ busy_vehicles }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Drivers</h3>
+                <h1>{{ total_drivers }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Available Drivers</h3>
+                <h1>{{ available_drivers }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Active Trips</h3>
+                <h1>{{ active_trips }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Completed Trips</h3>
+                <h1>{{ completed_trips }}</h1>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

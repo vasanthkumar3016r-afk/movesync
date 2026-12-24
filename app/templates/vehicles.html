@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveSync - Vehicles</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="#">Tracking</a>
+        <a href="#">Reports</a>
+    </div>
+
+    <div class="main">
+
+        <div class="vehicle-header">
+            <h1>Vehicle Management</h1>
+
+            <a href="/add-vehicle">
+                <button>+ Add New Vehicle</button>
+            </a>
+        </div>
+
+        <table class="vehicle-table">
+
+            <tr>
+                <th>Vehicle ID</th>
+                <th>Vehicle Number</th>
+                <th>Vehicle Type</th>
+                <th>Vehicle Model</th>
+                <th>Status</th>
+            </tr>
+
+            {% for vehicle in vehicles %}
+
+            <tr>
+                <td>{{ vehicle.id }}</td>
+                <td>{{ vehicle.vehicle_number }}</td>
+                <td>{{ vehicle.vehicle_type }}</td>
+                <td>{{ vehicle.vehicle_model }}</td>
+                <td>{{ vehicle.status }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">No vehicles added yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

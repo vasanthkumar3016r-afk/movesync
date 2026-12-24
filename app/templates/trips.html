@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveSync - Trips</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="/tracking">Tracking</a>
+        <a href="#">Reports</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Trip Management</h1>
+        <p>Manage and monitor company transportation trips.</p>
+
+        <a href="/add-trip" class="add-btn">+ Add New Trip</a>
+
+        <table class="vehicle-table">
+
+            <tr>
+                <th>Trip ID</th>
+                <th>Tracking ID</th>
+                <th>Vehicle ID</th>
+                <th>Driver ID</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Expected Arrival</th>
+                <th>Status</th>
+            </tr>
+
+            {% for trip in trips %}
+
+            <tr>
+                <td>{{ trip.id }}</td>
+                <td>{{ trip.tracking_id or 'Not Generated' }}</td>
+                <td>{{ trip.vehicle_id }}</td>
+                <td>{{ trip.driver_id }}</td>
+                <td>{{ trip.source }}</td>
+                <td>{{ trip.destination }}</td>
+                <td>{{ trip.expected_arrival or 'Not Set' }}</td>
+
+                <td>
+
+                    <span class="status-badge status-{{ trip.status|lower|replace(' ', '-') }}">
+    {{ trip.status }}
+   </span>
+
+                    <form action="/update-trip-status" method="POST">
+
+                        <input type="hidden" name="trip_id" value="{{ trip.id }}">
+
+                        <select name="status" required>
+                            <option value="Pending" {% if trip.status == 'Pending' %}selected{% endif %}>Pending</option>
+
+                            <option value="In Transit" {% if trip.status == 'In Transit' %}selected{% endif %}>In Transit</option>
+
+                            <option value="Delivered" {% if trip.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+
+                            <option value="Cancelled" {% if trip.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+
+                        <button type="submit">Update</button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="8">No trips available yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

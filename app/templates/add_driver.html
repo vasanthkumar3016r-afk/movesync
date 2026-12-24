@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveSync - Add Driver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="#">Tracking</a>
+        <a href="#">Reports</a>
+    </div>
+
+    <div class="main">
+        <h1>Add New Driver</h1>
+        <p>Enter driver details below.</p>
+
+        <form action="/add-driver" method="POST">
+
+            <label>Driver Name</label><br>
+            <input type="text" name="driver_name" required><br><br>
+
+            <label>Phone Number</label><br>
+            <input type="text" name="phone_number" required><br><br>
+
+            <label>Licence Number</label><br>
+            <input type="text" name="licence_number" required><br><br>
+
+            <label>Status</label><br>
+            <select name="status">
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+            </select><br><br>
+
+            <button type="submit">Add Driver</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

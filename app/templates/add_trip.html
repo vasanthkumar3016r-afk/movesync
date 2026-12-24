@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveSync - Add Trip</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Create New Trip</h1>
+        <p>Assign a vehicle and driver for transportation.</p>
+
+        <form action="/add-trip" method="POST">
+
+            <label>Vehicle ID</label>
+            <input type="number" name="vehicle_id" required>
+
+            <label>Driver ID</label>
+            <input type="number" name="driver_id" required>
+
+            <label>Starting Point</label>
+            <input type="text" name="source" placeholder="Enter starting location" required>
+
+            <label>Destination</label>
+            <input type="text" name="destination" placeholder="Enter destination" required>
+
+            <button type="submit">Create Trip</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveSync - Track Shipment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MoveSync</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/trips">Trips</a>
+        <a href="/tracking">Tracking</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Track Your Trip</h1>
+        <p>Enter your tracking ID to check transportation status.</p>
+
+        <form action="/tracking" method="POST">
+
+            <label>Tracking ID</label>
+
+            <input
+                type="text"
+                name="tracking_id"
+                placeholder="Example: MS0001"
+                required
+            >
+
+            <button type="submit">Track Now</button>
+
+        </form>
+
+        {% if trip %}
+        <script>
+
+async function getCoordinates(place) {
+
+    const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(place)}`
+    );
+
+    const data = await response.json();
+
+    if (data.length === 0) {
+        throw new Error("Location not found: " + place);
+    }
+
+    return [
+        parseFloat(data[0].lat),
+        parseFloat(data[0].lon)
+    ];
+}
+
+async function showRoute() {
+
+    try {
+
+        const source = "{{ trip.source }}";
+        const destination = "{{ trip.destination }}";
+
+        const start = await getCoordinates(source);
+        const end = await getCoordinates(destination);
+
+        const map = L.map('map').setView(start, 7);
+
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+
+    const startIcon = L.divIcon({
+    className: 'custom-marker',
+    html: '<div class="location-pin start-pin">📍</div>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 40]
+});
+
+const endIcon = L.divIcon({
+    className: 'custom-marker',
+    html: '<div class="location-pin end-pin">📍</div>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 40]
+});
+L.marker(start, { icon: startIcon })
+    .addTo(map)
+    .bindPopup("Starting Point: " + source);
+
+L.marker(end, { icon: endIcon })
+    .addTo(map)
+    .bindPopup("Destination: " + destination);
+
+        const routeResponse = await fetch(
+            `https://router.project-osrm.org/route/v1/driving/${start[1]},${start[0]};${end[1]},${end[0]}?overview=full&geometries=geojson`
+        );
+
+        const routeData = await routeResponse.json();
+
+        if (routeData.code !== "Ok") {
+            throw new Error("Route not found");
+        }
+
+        const route = routeData.routes[0];
+
+        const distance = (route.distance / 1000).toFixed(2);
+
+const duration = Math.round(route.duration / 60);
+
+const hours = Math.floor(duration / 60);
+const minutes = duration % 60;
+
+const info = document.createElement("div");
+
+info.className = "route-info";
+
+info.innerHTML = `
+    <h3>Route Information</h3>
+    <p><strong>Distance:</strong> ${distance} KM</p>
+    <p><strong>Estimated Travel Time:</strong> ${hours} Hours ${minutes} Minutes</p>
+`;
+
+document.getElementById("map").after(info);
+
+        const routeCoordinates = route.geometry.coordinates.map(
+            point => [point[1], point[0]]
+        );
+
+        const routeLine = L.polyline(routeCoordinates, {
+            color: 'blue',
+            weight: 5
+        }).addTo(map);
+        
+        // Automatically fit the complete route inside the map
+map.fitBounds(routeCoordinates, {
+    padding: [50, 50]
+});
+
+        map.fitBounds(routeLine.getBounds());
+
+    } catch (error) {
+
+        console.error(error);
+        document.getElementById("map").innerHTML =
+            "Unable to load route. Please check the locations.";
+
+    }
+}
+
+showRoute();
+
+</script>
+
+
+        <div id="map"></div>
+
+        <h2 style="margin-top: 30px;">Trip Details</h2>
+
+        <table class="vehicle-table">
+
+            <tr>
+                <th>Tracking ID</th>
+                <td>{{ trip.tracking_id }}</td>
+            </tr>
+
+            <tr>
+                <th>Starting Point</th>
+                <td>{{ trip.source }}</td>
+            </tr>
+
+            <tr>
+                <th>Destination</th>
+                <td>{{ trip.destination }}</td>
+            </tr>
+
+            <tr>
+                <th>Trip Status</th>
+                <td>{{ trip.status }}</td>
+            </tr>
+
+            <tr>
+                <th>Expected Arrival</th>
+                <td>{{ trip.expected_arrival or 'Not Available' }}</td>
+            </tr>
+
+        </table>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
