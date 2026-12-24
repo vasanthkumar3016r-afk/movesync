@@ -1,2 +1,14 @@
+[project]
+name = "movesync"
+version = "0.1.0"
+dependencies = [
+    "Flask",
+    "Flask-Login",
+    "Flask-SQLAlchemy",
+    "Flask-WTF",
+    "PyMySQL",
+    "python-dotenv"
+]
+
 [tool.vercel]
 entrypoint = "run:app"
