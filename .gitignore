@@ -1,5 +1,6 @@
 venv/
 .env
+.env.cloud
 __pycache__/
 *.pyc
 instance/
