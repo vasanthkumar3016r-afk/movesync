@@ -1,0 +1,9 @@
+https://movesync-fhvo-mavqvzoxf-movesync.vercel.app/login
+
+cloud SQL [TiDB] :
+username: 4AgsAmEwNRDgsNb.root 
+password::yjaY2IAmqmX1b0v0
+
+GitHub:
+username: vasanthkumar3016r-afk!
+Password: vasanth@3016
